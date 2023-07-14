@@ -11,6 +11,14 @@ Let's dive right in. There exist many ways to mod a game like 'live memory editi
 
 With dynamic code injection, instead of directly modifying the program's files stored on the hard disk, the modifications are made in the computer's random access memory (RAM) while the program is running.
 The injected code is added to the program's memory space, allowing it to alter the behavior or extend the functionality of the running program.
-<p align="center"><img src="https://github.com/SkyMound/ConvergenceToolbox/assets/85561213/c721fbac-957b-4829-a9f8-ff37fa56ff66" /></p>
+<p align="center"><img src="https://github.com/SkyMound/ConvergenceToolbox/assets/85561213/c721fbac-957b-4829-a9f8-ff37fa56ff66"/></p>
 
 By **running convergence (1)**, it will create a new process in the RAM named `Convergence`. Then it will **load within the process game files (2)** needed for the game to work properly. When **running CTB (3)**, we will get a reference to the process `Convergence` and **load within our Tools using the Code Injector (4)**. Once our tools is fully loaded, it will be able to **interact with the game files (5)** by calling public functions or accessing objects in the scene, ...
+
+# Autosplit
+
+In order to interact with LiveSplit, we used LiveSplit.Server. It deploys a Socket Server and communicate with LiveSplit App when it receives a command from a Socket Client. From this point, we can easily interact with LS by creating a Socket Client connected to the server and sending command at the right moment.
+<p align="center"><img src="https://github.com/SkyMound/ConvergenceToolbox/assets/85561213/951aef40-ecdd-4cdf-a2d8-cf6641383a68"/></p>
+
+To better understand, let's look at an example.
+Let's say the run has just started, the first split will happen after beating Janet. Note that when you beat Janet, you unlock Timewinder, so we'll rely on this to know when to split. **The Tools will cyclically check (1)** whether the player has unlocked the timewinder : `if( hero.HasTimewinderAbility == true )`. The moment it happens, the tools will **send a message to the LiveSplit Socket Server (2)**. Once LS Server receives the message, **it performs the appropriate operations (3)**.
